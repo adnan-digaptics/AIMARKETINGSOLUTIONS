@@ -16,8 +16,8 @@ export default function Footer() {
       <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-0 size-full">
         {Array.from({ length: 18 }, (_, i) => <path key={i} d={`M0 ${i * 36} Q 250 ${i * 36 - 60} 500 ${i * 36 + 14} T 1000 ${i * 36 - 24}`} fill="none" stroke="#fff" strokeOpacity=".05" vectorEffect="non-scaling-stroke" />)}
         {Array.from({ length: 16 }, (_, i) => <path key={i} d={`M${i * 66} 0 q 50 150 -10 300 t 30 300`} fill="none" stroke="#fff" strokeOpacity=".04" vectorEffect="non-scaling-stroke" />)}
-        <path data-route d="M-10 40 C 120 40 140 150 230 150 S 340 290 430 300 S 560 400 640 395 S 750 330 830 330 S 940 290 1010 270" fill="none" stroke="#ce1820" strokeOpacity=".75" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-        {dots.map(([x, y]) => <circle key={x} cx={x} cy={y} r="6" fill="#ce1820" />)}
+        <path data-route d="M-10 40 C 120 40 140 150 230 150 S 340 290 430 300 S 560 400 640 395 S 750 330 830 330 S 940 290 1010 270" fill="none" stroke="#d63f0a" strokeOpacity=".75" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+        {dots.map(([x, y]) => <circle key={x} cx={x} cy={y} r="6" fill="#d63f0a" />)}
       </svg>
       <div className="wrap relative">
         <p className="eyebrow text-race">Contact</p>

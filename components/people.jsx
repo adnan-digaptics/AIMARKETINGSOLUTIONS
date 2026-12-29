@@ -28,10 +28,10 @@ export function ExpertCard({ item }) {
   const color = toneOf(item.category);
   return (
     <article className="card relative group flex h-full flex-col p-4">
-      <div className="relative grid aspect-square place-items-center overflow-hidden " style={{ background: `radial-gradient(circle at 30% 20%, ${color}, #232223 75%)` }}>
+      <div className="relative grid aspect-square place-items-center overflow-hidden " style={{ background: `radial-gradient(circle at 30% 20%, ${color}, #171d36 75%)` }}>
         <svg viewBox="0 0 200 200" aria-hidden="true" className="absolute inset-0 size-full text-white/25 transition-transform duration-700 group-hover:rotate-45">
           {[48, 68, 88].map((r, i) => <circle key={r} cx="100" cy="100" r={r} fill="none" stroke="currentColor" strokeDasharray={i === 1 ? '3 9' : undefined} />)}
-          <circle cx="188" cy="100" r="5" fill="#ce1820" />
+          <circle cx="188" cy="100" r="5" fill="#d63f0a" />
         </svg>
         <Photo id={item.cover || photoFor(item.slug, 'images')} width={640} className="opacity-50 mix-blend-luminosity" />
         <span className="relative font-display text-6xl text-white">{item.name.split(' ').slice(0, 2).map((w) => w[0]).join('')}</span>

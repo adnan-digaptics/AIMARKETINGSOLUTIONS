@@ -35,7 +35,7 @@ export default function TrailFlight() {
   return (
     <div ref={box} aria-hidden="true" className="pointer-events-none absolute inset-0">
       <svg viewBox="0 0 1000 600" preserveAspectRatio="none" className="size-full overflow-visible opacity-30">
-        <path ref={path} d={FLIGHT} fill="none" stroke="#ecebe9" strokeWidth="6" strokeLinecap="round" strokeDasharray="0.1 20" />
+        <path ref={path} d={FLIGHT} fill="none" stroke="#f5efe3" strokeWidth="6" strokeLinecap="round" strokeDasharray="0.1 20" />
       </svg>
       <div ref={craft} className="absolute left-0 top-0 w-[clamp(130px,19vw,250px)] will-change-transform"><SideCraft className="block w-full drop-shadow-[0_14px_12px_rgba(0,0,0,.6)]" /></div>
     </div>

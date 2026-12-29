@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #1a191a;
-  --color-ink-2: #232223;
-  --color-paper: #ecebe9;
-  --color-paper-2: #dedcd9;
-  --color-race: #ce1820;
-  --color-muted: #5c5a5c;
-  --color-fog: #aaa7aa;
+  --color-ink: #0c1022;
+  --color-ink-2: #171d36;
+  --color-paper: #f5efe3;
+  --color-paper-2: #e9e0cd;
+  --color-race: #d63f0a;
+  --color-muted: #555b73;
+  --color-fog: #a9b0c9;
+  --color-sun: #ffb23e;
+  --color-rose: #ff4f7b;
+  --color-sky: #3fd6c8;
   --font-display: "Archivo Variable", "Arial Black", sans-serif;
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Archivo Variable", "Arial Black", sans-serif;
@@ -51,7 +54,7 @@
 
   /* Pointer spotlight + 3D tilt (variables set in motion.jsx) */
   [data-tilt] { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease-out, border-color .4s, box-shadow .4s, background-color .4s; }
-  [data-tilt]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(206,24,32,.14), transparent 60%); }
+  [data-tilt]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(214,63,10,.14), transparent 60%); }
   [data-tilt]:hover::after { opacity: 1; }
 
   .chip { @apply inline-flex min-h-9 items-center gap-2 border border-current/20 px-4 text-[13px] font-semibold transition-colors cursor-pointer; }
@@ -107,7 +110,7 @@ h1, h2, h3, .font-display, .font-serif { font-family: var(--font-display); font-
 @keyframes intro-in { from { opacity: 0; transform: translateX(-60px); } }
 @keyframes intro-line { 0% { transform: scaleX(0); } 55% { transform: scaleX(1); opacity: 1; } 100% { opacity: 0; } }
 @keyframes intro-gone { to { visibility: hidden; } }
-.ink-texture { background-color: #232223; background-size: cover; background-position: center; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ink-texture { background-color: #171d36; background-size: cover; background-position: center; -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 
 /* Phones: the extended face is too wide for long words. */
@@ -120,3 +123,11 @@ h1, h2, h3, .font-display, .font-serif { font-family: var(--font-display); font-
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
 /* the craft is mirrored on the way back; keep its lettering readable */
 .heading-left .craft-name { transform: scaleX(-1); transform-box: fill-box; transform-origin: center; }
+
+/* Night Flight: sunset lettering and light on the dark sections. */
+.dark-zone em, .dark-zone .word.text-race > span { background: linear-gradient(100deg, var(--color-sun), #ff6a2b 55%, var(--color-rose)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+.btn-race { background-image: linear-gradient(100deg, #d63f0a, #cf2f55); box-shadow: 0 14px 34px -16px rgba(255, 90, 43, .9); }
+.btn-race:hover { background-image: none; }
+.dark-zone:not([data-grow]) { background-image: radial-gradient(90% 60% at 100% 0%, rgba(63, 214, 200, .10), transparent 60%), radial-gradient(80% 60% at 0% 100%, rgba(255, 79, 123, .12), transparent 60%); }
+.horizon { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(70% 45% at 78% 108%, rgba(255, 178, 62, .42), rgba(255, 79, 123, .18) 45%, transparent 72%), radial-gradient(60% 50% at 92% 0%, rgba(63, 214, 200, .16), transparent 70%); animation: horizon 14s ease-in-out infinite alternate; }
+@keyframes horizon { to { opacity: .65; transform: translate3d(-3%, -1%, 0) scale(1.04); } }

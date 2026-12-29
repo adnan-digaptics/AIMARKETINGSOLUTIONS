@@ -22,7 +22,7 @@ export default function StackTrack() {
         <div data-stagger className="mt-14 grid gap-3 md:grid-cols-3">
           {offers.map(([num, note, title, href, variant, photo]) => (
             <Link key={href} href={href} data-cursor="Open" className="group relative flex h-[440px] flex-col justify-between overflow-hidden border border-white/10 p-6">
-              <Art seed={title} color="#ce1820" variant={variant} className="absolute inset-0 size-full" />
+              <Art seed={title} color="#d63f0a" variant={variant} className="absolute inset-0 size-full" />
               <Photo id={photo} width={800} className="grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0" />
               <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
               <span className="relative font-display text-2xl text-fog">{num}</span>

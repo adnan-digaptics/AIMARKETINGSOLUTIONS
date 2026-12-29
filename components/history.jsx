@@ -17,8 +17,8 @@ const sizes = ['w-[78vw] sm:w-[460px] aspect-[4/3] self-center', 'w-[60vw] sm:w-
 function Nodes() {
   return (
     <svg viewBox="0 0 40 150" className="h-40 w-11 shrink-0 self-center" aria-hidden="true">
-      <path d="M20 8L32 46 9 76 30 108 18 142M32 46L30 108M9 76L18 142" fill="none" stroke="#ecebe9" strokeOpacity=".35" />
-      {[[20, 8], [32, 46], [9, 76], [30, 108], [18, 142]].map(([x, y], i) => <circle key={y} cx={x} cy={y} r={i % 2 ? 4 : 6} fill={i % 2 ? '#ecebe9' : '#ce1820'} />)}
+      <path d="M20 8L32 46 9 76 30 108 18 142M32 46L30 108M9 76L18 142" fill="none" stroke="#f5efe3" strokeOpacity=".35" />
+      {[[20, 8], [32, 46], [9, 76], [30, 108], [18, 142]].map(([x, y], i) => <circle key={y} cx={x} cy={y} r={i % 2 ? 4 : 6} fill={i % 2 ? '#f5efe3' : '#d63f0a'} />)}
     </svg>
   );
 }
@@ -48,7 +48,7 @@ export default function History({ chapters }) {
         card.style.transform = `scale(${1 + near * near * 0.34})`;
         card.style.zIndex = i === nearest ? 2 : 1;
         card.querySelector('img').style.filter = i === nearest ? 'grayscale(0) brightness(1.05)' : 'grayscale(.8) brightness(.5)';
-        card.style.outline = i === nearest ? '2px solid #ce1820' : 'none';
+        card.style.outline = i === nearest ? '2px solid #d63f0a' : 'none';
       });
     };
     const swipe = () => { mark(view.scrollLeft); focus(); };

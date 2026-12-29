@@ -5,6 +5,7 @@ import Footer from '@/components/footer';
 import Motion from '@/components/motion';
 import CompareDock from '@/components/compare-dock';
 import Effects from '@/components/effects';
+import FlightPath from '@/components/flight-path';
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/archivo/wdth-italic.css';
 
@@ -17,7 +18,7 @@ export const metadata = {
   title: { default: 'AI Solutions Market | Discover AI tools, agents and experts', template: '%s | AI Solutions Market' },
   description: 'Discover, compare and shortlist AI tools, agents, agencies and experts for your business.',
 };
-export const viewport = { themeColor: '#1a191a' };
+export const viewport = { themeColor: '#0c1022' };
 
 export default function RootLayout({ children }) {
   return (
@@ -30,6 +31,7 @@ export default function RootLayout({ children }) {
         <CompareDock />
         <Motion />
         <Effects />
+        <FlightPath />
       </body>
     </html>
   );

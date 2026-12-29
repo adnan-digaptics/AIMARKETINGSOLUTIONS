@@ -14,7 +14,7 @@ export function Mark({ item, size = 'md' }) {
   const initials = item.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   return (
     <span aria-hidden="true" className={`grid shrink-0 place-items-center font-display font-bold ${box} ${mark ? 'border border-ink/10 bg-white' : 'text-white'}`}
-      style={mark ? undefined : { background: `linear-gradient(135deg, ${toneOf(item.category)}, #1a191a)` }}>
+      style={mark ? undefined : { background: `linear-gradient(135deg, ${toneOf(item.category)}, #0c1022)` }}>
       {mark ? <img src={item.image || `${BASE}/images/brands/${mark}.png`} alt="" loading="lazy" referrerPolicy="no-referrer" className="size-[58%] object-contain" /> : initials}
     </span>
   );

@@ -41,6 +41,7 @@ export default async function Home() {
         <ParticleHero photo={scenes.hero} mode="scroll" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/65 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent" />
+        <div className="horizon" aria-hidden="true" />
         <HeroSky />
         <div className="wrap relative flex flex-1 flex-col justify-end pb-12 max-lg:pt-40">
           <h1 data-split className="leading-[0.86]">
@@ -125,7 +126,7 @@ export default async function Home() {
       {/* 9. Finale */}
       <section className="relative overflow-hidden py-24 sm:py-32">
         <div className="relative">
-          <p style={{ backgroundImage: `linear-gradient(rgba(206,24,32,.35), rgba(26,25,26,.55)), url(${photoUrl(scenes.finale, 1600)})` }} className="ink-texture wrap text-center font-display text-[clamp(1.75rem,8.4vw,8.2rem)] leading-[0.9]">
+          <p style={{ backgroundImage: `linear-gradient(rgba(214,63,10,.35), rgba(12,16,34,.55)), url(${photoUrl(scenes.finale, 1600)})` }} className="ink-texture wrap text-center font-display text-[clamp(1.75rem,8.4vw,8.2rem)] leading-[0.9]">
             <span className="block">Search wide</span><span className="block text-[1.06em]">Choose sharp</span><span className="block">Ship faster</span>
           </p>
           <div data-fly aria-hidden="true" className="pointer-events-none absolute left-0 top-0 w-[40vw] max-w-[430px]"><Craft className="w-full drop-shadow-[40px_50px_12px_rgba(0,0,0,.25)]" /></div>

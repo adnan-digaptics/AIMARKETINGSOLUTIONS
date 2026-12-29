@@ -61,7 +61,7 @@ export default function HeroSky() {
       for (const p of puffs) {
         p.x -= w * 0.0028; p.y += p.vy; p.r += 0.3; p.a *= 0.984;
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        g.addColorStop(0, `rgba(236,235,233,${p.a})`); g.addColorStop(1, 'rgba(236,235,233,0)');
+        g.addColorStop(0, `rgba(245,239,227,${p.a})`); g.addColorStop(1, 'rgba(245,239,227,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.284); ctx.fill();
       }
     };

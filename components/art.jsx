@@ -8,10 +8,10 @@ function rng(seed) {
 }
 const n = (v) => Math.round(v * 10) / 10;
 
-export default function Art({ seed, color = '#ce1820', variant = 'orbit', className = '', dark = true }) {
+export default function Art({ seed, color = '#d63f0a', variant = 'orbit', className = '', dark = true }) {
   const id = useId().replace(/[^a-z0-9]/gi, '');
   const r = rng(seed + variant);
-  const line = dark ? '#ffffff' : '#1a191a';
+  const line = dark ? '#ffffff' : '#0c1022';
   let body;
   if (variant === 'orbit') {
     body = (
@@ -20,7 +20,7 @@ export default function Art({ seed, color = '#ce1820', variant = 'orbit', classN
         {[0, 1, 2, 3].map((i) => (
           <g key={i} transform={`rotate(${n(r() * 180)} 200 150)`}>
             <ellipse cx="200" cy="150" rx={96 + i * 24} ry={n(30 + r() * 30)} fill="none" stroke={line} strokeOpacity={0.3 - i * 0.05} />
-            <circle cx={200 + 96 + i * 24} cy="150" r={n(3 + r() * 5)} fill={i % 2 ? '#ce1820' : color} />
+            <circle cx={200 + 96 + i * 24} cy="150" r={n(3 + r() * 5)} fill={i % 2 ? '#d63f0a' : color} />
           </g>
         ))}
       </g>
@@ -42,7 +42,7 @@ export default function Art({ seed, color = '#ce1820', variant = 'orbit', classN
   } else if (variant === 'tiles') {
     body = Array.from({ length: 40 }, (_, i) => {
       const x = (i % 8) * 50, y = Math.floor(i / 8) * 60, v = r();
-      const fill = v > 0.82 ? color : v > 0.74 ? '#ce1820' : line;
+      const fill = v > 0.82 ? color : v > 0.74 ? '#d63f0a' : line;
       const op = v > 0.74 ? 0.9 : 0.05 + v * 0.07;
       return v > 0.5
         ? <circle key={i} cx={x + 25} cy={y + 30} r="20" fill={fill} fillOpacity={op} />
@@ -70,10 +70,10 @@ export default function Art({ seed, color = '#ce1820', variant = 'orbit', classN
         <radialGradient id={`s${id}`} cx=".32" cy=".28" r=".8">
           <stop offset="0" stopColor="#fff" />
           <stop offset=".35" stopColor={color} />
-          <stop offset="1" stopColor="#1a191a" />
+          <stop offset="1" stopColor="#0c1022" />
         </radialGradient>
       </defs>
-      <rect width="400" height="300" fill={dark ? '#232223' : '#dedcd9'} />
+      <rect width="400" height="300" fill={dark ? '#171d36' : '#e9e0cd'} />
       <rect width="400" height="300" fill={`url(#g${id})`} />
       {body}
     </svg>

@@ -19,7 +19,7 @@ export default function Resources() {
         <div data-stagger className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((a, i) => (
             <Link key={a.slug} href={`/resources/${a.slug}`} data-tilt className="card group overflow-hidden">
-              <Art seed={a.slug} color={['#8d1016', '#8a8789', '#ce1820', '#8a8789', '#ce1820'][i % 5]} variant={['prism', 'nodes', 'tiles', 'orbit'][i % 4]} className="aspect-[16/10] w-full" />
+              <Art seed={a.slug} color={['#8f2a06', '#7d84a3', '#d63f0a', '#7d84a3', '#d63f0a'][i % 5]} variant={['prism', 'nodes', 'tiles', 'orbit'][i % 4]} className="aspect-[16/10] w-full" />
               <div className="p-7"><p className="text-xs font-bold uppercase tracking-wider text-muted">{a.category} · {a.minutes} min</p><h2 className="h3 mt-3">{a.title}</h2></div>
             </Link>
           ))}
