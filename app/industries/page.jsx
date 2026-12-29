@@ -13,8 +13,8 @@ export default function Industries() {
       <PageHero crumbs={[['Industries']]} eyebrow="By sector" title="AI for the way *you* work" text="Each sector has its own constraints. Start with yours." color="#27bfd6" variant="waves" />
       <section className="wrap section space-y-6">
         {industries.map((ind, i) => (
-          <Link key={ind.slug} data-reveal href={`/industries/${ind.slug}`} className="card group grid overflow-hidden md:grid-cols-2">
-            <div className={`overflow-hidden ${i % 2 ? 'md:order-2' : ''}`}><Art seed={ind.slug} color={industryLooks[ind.slug][0]} variant={industryLooks[ind.slug][1]} className="h-60 w-full transition-transform duration-700 group-hover:scale-105 md:h-80" /></div>
+          <Link key={ind.slug} data-reveal href={`/industries/${ind.slug}`} className="card group grid overflow-hidden lg:grid-cols-2">
+            <div className={`overflow-hidden ${i % 2 ? 'lg:order-2' : ''}`}><Art seed={ind.slug} color={industryLooks[ind.slug][0]} variant={industryLooks[ind.slug][1]} className="h-60 w-full transition-transform duration-700 group-hover:scale-105 lg:h-80" /></div>
             <div className="flex flex-col justify-center p-8 sm:p-12">
               <span className="font-serif text-2xl italic text-race">{String(i + 1).padStart(2, '0')}</span>
               <h2 className="h2 mt-3 !text-[clamp(2rem,3.6vw,3.2rem)]">{ind.name}</h2>

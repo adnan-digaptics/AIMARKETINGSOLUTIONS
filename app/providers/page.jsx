@@ -12,7 +12,7 @@ export default function Providers() {
       </PageHero>
       <section className="wrap section">
         <SectionHead eyebrow="What you get" title="A profile that *works*" />
-        <div data-stagger className="grid gap-5 md:grid-cols-3">
+        <div data-stagger className="grid gap-5 lg:grid-cols-3">
           {[['Placement', 'Listed by capability, industry and solution type.'], ['Comparison', 'Your pricing model and focus line up fairly against peers.'], ['Context', 'Stacks and use cases show where you fit in a workflow.']].map(([t, d]) => <article key={t} data-tilt className="card p-9"><h3 className="h3">{t}</h3><p className="lede mt-4">{d}</p></article>)}
         </div>
       </section>

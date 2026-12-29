@@ -22,7 +22,7 @@ export default async function Collection({ params }) {
         <Link href={`/request?subject=${encodeURIComponent(col.title + ' advice')}`} className="btn btn-race">Draft a brief <ArrowRight size={16} /></Link>
       </PageHero>
       <section className="wrap section">
-        <ol data-stagger className="grid gap-5 md:grid-cols-3">
+        <ol data-stagger className="grid gap-5 lg:grid-cols-3">
           {col.highlights.map((h, i) => <li key={h} className="card p-8"><span className="font-serif text-6xl italic text-race">{i + 1}</span><p className="h3 mt-4">{h}</p></li>)}
         </ol>
       </section>

@@ -34,7 +34,7 @@ export default async function Article({ params }) {
       </article>
       <section className="wrap">
         <h2 className="h3 mb-6">Keep reading</h2>
-        <div data-stagger className="grid gap-5 md:grid-cols-3">{more.map((x) => <Link key={x.slug} href={`/resources/${x.slug}`} className="card p-7"><p className="text-xs font-bold uppercase tracking-wider text-muted">{x.category}</p><h3 className="mt-3 text-2xl font-semibold tracking-tight">{x.title}</h3></Link>)}</div>
+        <div data-stagger className="grid gap-5 lg:grid-cols-3">{more.map((x) => <Link key={x.slug} href={`/resources/${x.slug}`} className="card p-7"><p className="text-xs font-bold uppercase tracking-wider text-muted">{x.category}</p><h3 className="mt-3 text-2xl font-semibold tracking-tight">{x.title}</h3></Link>)}</div>
       </section>
       <CtaBand />
     </>
