@@ -34,7 +34,7 @@ export default function HeroSky() {
   useEffect(() => {
     const c = canvas.current, ctx = c.getContext('2d'), plane = craft.current;
     const reduce = !motionOn();
-    let w = 0, h = 0, frame = 0, visible = true, mx = 0, my = 0, puffs = [];
+    let w = 0, h = 0, frame = 0, visible = true, mx = 0, my = 0, puffs = [], lastY = window.scrollY, lastT = performance.now(), rev = 0;
     const place = (t) => {
       const wide = w > 900;
       const x = w * (wide ? 0.78 : 0.62) + Math.sin(t * 0.45) * w * (wide ? 0.11 : 0.18) + mx * 40;
@@ -42,8 +42,14 @@ export default function HeroSky() {
       const tilt = Math.cos(t * 0.9) * 8 - 6 + my * 6;
       const size = plane.offsetWidth;
       plane.style.transform = `translate3d(${x - size / 2 + window.scrollY * 0.5}px, ${y - size * 0.2}px, 0) rotate(${tilt}deg)`;
-      // the engine follows the plane and fades out as the hero scrolls away
-      engine.current?.update((x / w) * 2 - 1, -tilt / 14, Math.max(0, 1 - window.scrollY / (window.innerHeight * 1.6)));
+      // scrolling opens the throttle: quick to rev up, slow to settle
+      const now = performance.now(), dt = Math.max(0.001, (now - lastT) / 1000);
+      const push = Math.min(1, Math.abs(window.scrollY - lastY) / dt / 1600); // full throttle at 1600px a second
+      lastY = window.scrollY; lastT = now;
+      rev += (push - rev) * (1 - Math.exp(-dt / (push > rev ? 0.15 : 0.7)));
+      // the engine follows the plane and fades out as the hero leaves the screen
+      const level = Math.max(0, Math.min(1, c.getBoundingClientRect().bottom / window.innerHeight));
+      engine.current?.update((x / w) * 2 - 1, -tilt / 14, level, rev);
       return [x - size * 0.45 + window.scrollY * 0.5, y + Math.sin((-tilt * Math.PI) / 180) * size * 0.45, size];
     };
     const draw = (time) => {
@@ -66,7 +72,7 @@ export default function HeroSky() {
       if (reduce) draw(0);
     };
     const ro = new ResizeObserver(resize); ro.observe(c); resize();
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!visible) engine.current?.update(0, 0, 0); if (visible && !frame && !reduce) frame = requestAnimationFrame(loop); });
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (!visible) engine.current?.update(0, 0, 0, 0); if (visible && !frame && !reduce) frame = requestAnimationFrame(loop); });
     io.observe(c);
     const move = (e) => { mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5; };
     if (!reduce) window.addEventListener('pointermove', move, { passive: true });

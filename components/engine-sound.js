@@ -29,11 +29,15 @@ export function createEngine(onChange) {
 
   const ease = (param, value) => param.setTargetAtTime(value, ac.currentTime, 0.15);
   return {
-    // side: -1 (left) to 1 (right), climb: -1 to 1, level: 0 (silent) to 1
-    update(side, climb, level) {
+    // side: -1 (left) to 1 (right), climb: -1 to 1, level: 0 (silent) to 1,
+    // rev: 0 (cruising) to 1 (full throttle)
+    update(side, climb, level, rev) {
       ease(pan.pan, Math.max(-1, Math.min(1, side)));
-      for (const [o, hz] of motors) ease(o.frequency, hz * (1 + climb * 0.08));
-      ease(out.gain, level * 0.22);
+      for (const [o, hz] of motors) ease(o.frequency, hz * (1 + climb * 0.08 + rev * 0.9));
+      ease(blade.frequency, 21 + rev * 24);
+      ease(tone.frequency, 420 + rev * 900);
+      ease(windGain.gain, 0.25 + rev * 0.5);
+      ease(out.gain, level * (0.22 + rev * 0.12));
     },
     resume: () => ac.resume(),
     suspend: () => ac.suspend(),
